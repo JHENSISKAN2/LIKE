@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WiFi Gratis</title>
+</head>
+<body>
+    <h2>WiFi Gratis para Clientes</h2>
+    <p>Da like a nuestra página de Facebook para obtener la clave:</p>
+
+    <!-- Contenedor del botón de Facebook -->
+    <div id="fb-root"></div>
+    <div class="fb-like" 
+         data-href="https://www.facebook.com/ElChavodelOchoOficial" 
+         data-width="" 
+         data-layout="button" 
+         data-action="like" 
+         data-size="large" 
+         data-share="false"></div>
+
+    <p id="clave" style="font-weight:bold; color:green; margin-top:20px;"></p>
+
+    <script>
+        // Cargar SDK de Facebook
+        (function(d, s, id) {
+            var js, fjs = d.getElementsByTagName(s)[0];
+            if (d.getElementById(id)) return;
+            js = d.createElement(s); js.id = id;
+            js.src = "https://connect.facebook.net/es_LA/sdk.js#xfbml=1&version=v15.0";
+            fjs.parentNode.insertBefore(js, fjs);
+        }(document, 'script', 'facebook-jssdk'));
+
+        // Detectar cuando el usuario hace clic en el botón (interacción)
+        window.fbAsyncInit = function() {
+            FB.Event.subscribe('edge.create', function(response) {
+                document.getElementById("clave").innerText = "Tu clave WiFi es: 1234";
+            });
+        };
+    </script>
+</body>
+</html>
